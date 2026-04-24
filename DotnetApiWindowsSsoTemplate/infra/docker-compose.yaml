@@ -1,0 +1,18 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16.3
+    container_name: template-db
+    restart: always
+    environment:
+      POSTGRES_USER: ${TEMPLATE_DB_USER:-myuser}
+      POSTGRES_PASSWORD: ${TEMPLATE_DB_PASSWORD:-mypassword}
+      POSTGRES_DB: ${TEMPLATE_DB_NAME:-template-db}
+    ports:
+      - "${TEMPLATE_DB_PORT:-5432}:5432"
+    volumes:
+      - template_db_data:/var/lib/postgresql/data
+
+volumes:
+  template_db_data:

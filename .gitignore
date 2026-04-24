@@ -1,0 +1,98 @@
+# --- VCS & IDE metadata ---
+.git
+.gitattributes
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# JetBrains (Rider/WebStorm/IntelliJ)
+.idea/
+*.iml
+out/
+
+# VS Code
+.vscode/
+# Optionally keep recommended extensions (uncomment if you want to commit):
+# !.vscode/extensions.json
+
+# --- OS cruft ---
+.DS_Store
+Thumbs.db
+
+# --- Logs & generic caches ---
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.cache/
+.npm/
+.babel-cache/
+
+# --- .NET build outputs ---
+[Bb]in/
+[Oo]bj/
+TestResults/
+artifacts/
+*.nupkg
+*.snupkg
+*.svclog
+*.scc
+_ReSharper*/
+_ReSharper.Caches/
+*.DotSettings.user
+# Local package/cache folders (keep ignored unless intentionally versioned)
+packages/
+.nuget/
+
+# --- Node / Frontend (Vite etc.) ---
+node_modules/
+dist/
+build/
+.turbo/
+.pnpm-store/
+.bun/
+.bun-install/
+.eslintcache
+stylelintcache
+*.tsbuildinfo
+
+# Test/tooling artifacts (frontend & e2e)
+coverage/
+coverage-*
+.vitest/
+.playwright/
+.cypress/
+storybook-static/
+
+# --- Secrets & env files (keep out of repo) ---
+.env
+.env.*
+*.secrets.json
+*.Secrets.json
+**/*.secrets.json
+*.pem
+*.pfx
+*.p12
+*.key
+local.settings.json         # Azure Functions local config (secrets)
+# Allow example env files to be committed
+!*.env.example
+!*.example
+!*.sample
+!DotnetApiWindowsSsoTemplate/infra/.env
+
+# --- Registry configs (prefer BuildKit/CI secrets) ---
+.npmrc
+NuGet.Config
+
+# --- Tool-specific caches ---
+.sonar/
+.sonarqube/
+.mage-cache/
+*.bak

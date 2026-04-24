@@ -1,0 +1,28 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DotnetApiWindowsSsoTemplate.WebApi.Tests", "tests\DotnetApiWindowsSsoTemplate.WebApi.Tests\DotnetApiWindowsSsoTemplate.WebApi.Tests.csproj", "{B99BFCCF-857B-451A-91AF-2D799805EE49}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DotnetApiWindowsSsoTemplate.WebApi", "src\DotnetApiWindowsSsoTemplate.WebApi\DotnetApiWindowsSsoTemplate.WebApi.csproj", "{D2D3CCF6-6102-46FB-A616-64DEB10F1951}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B99BFCCF-857B-451A-91AF-2D799805EE49}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B99BFCCF-857B-451A-91AF-2D799805EE49}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B99BFCCF-857B-451A-91AF-2D799805EE49}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B99BFCCF-857B-451A-91AF-2D799805EE49}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D2D3CCF6-6102-46FB-A616-64DEB10F1951}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D2D3CCF6-6102-46FB-A616-64DEB10F1951}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D2D3CCF6-6102-46FB-A616-64DEB10F1951}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D2D3CCF6-6102-46FB-A616-64DEB10F1951}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
