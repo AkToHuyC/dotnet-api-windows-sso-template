@@ -1,6 +1,6 @@
 using System.Security.Principal;
-using DotnetApiWindowsSsoTemplate.WebApi.Features.Roles.Models;
-using DotnetApiWindowsSsoTemplate.WebApi.Features.Users.Models;
+using DotnetApiWindowsSsoTemplate.Domain.Roles;
+using DotnetApiWindowsSsoTemplate.Domain.Users;
 
 namespace DotnetApiWindowsSsoTemplate.WebApi.Features.Auth.Models;
 

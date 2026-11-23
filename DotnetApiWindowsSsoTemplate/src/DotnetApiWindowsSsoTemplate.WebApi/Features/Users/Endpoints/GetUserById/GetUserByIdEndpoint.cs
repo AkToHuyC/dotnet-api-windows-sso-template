@@ -1,21 +1,17 @@
-using DotnetApiWindowsSsoTemplate.WebApi.Common.Extensions;
-using DotnetApiWindowsSsoTemplate.WebApi.Features.Users.Repositories.Contracts;
+using DotnetApiWindowsSsoTemplate.Application.Users.GetUserById;
 using ErrorOr;
 using FastEndpoints;
 
 namespace DotnetApiWindowsSsoTemplate.WebApi.Features.Users.Endpoints.GetUserById;
 
-public class GetUserByIdEndpoint(IAppUserRepository appUserRepository)
-    : Endpoint<GetUserByIdRequest, ErrorOr<GetUserByIdResponse>>
+public sealed class GetUserByIdEndpoint(GetUserByIdHandler handler) : Endpoint<GetUserByIdRequest, ErrorOr<GetUserByIdResponse>>
 {
-    public override void Configure()
-    {
-        Get("users/{id:guid}");
-    }
-
+    public override void Configure() { Get("users/{id:guid}"); }
     public override async Task<ErrorOr<GetUserByIdResponse>> ExecuteAsync(GetUserByIdRequest req, CancellationToken ct)
     {
-        return (await appUserRepository.GetByIdAsync(req.Id, ct))
-            .MapValue(v => new GetUserByIdResponse(v.Id, v.Name, v.Email.ToString(), v.Role.Id));
+        var result = await handler.HandleAsync(new GetUserByIdQuery(req.Id), ct);
+        if (result.IsError) return result.Errors;
+        var user = result.Value;
+        return new GetUserByIdResponse(user.Id, user.Name, user.Email.ToString(), user.Role.Id);
     }
 }

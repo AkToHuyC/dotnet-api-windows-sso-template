@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+<Project Sdk="Microsoft.NET.Sdk.Web">
 
     <PropertyGroup>
         <TargetFramework>net10.0-windows</TargetFramework>
@@ -8,22 +8,15 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Ardalis.SmartEnum" Version="8.2.0" />
-        <PackageReference Include="Ardalis.SmartEnum.EFCore" Version="8.2.0" />
         <PackageReference Include="ErrorOr" Version="2.0.1" />
         <PackageReference Include="FastEndpoints" Version="8.1.0-beta.13" />
         <PackageReference Include="FastEndpoints.Swagger" Version="8.1.0-beta.13" />
         <PackageReference Include="Microsoft.AspNetCore.Authentication.Negotiate" Version="10.0.3" />
         <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.3" />
-        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.4" />
-        <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.4">
-          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-          <PrivateAssets>all</PrivateAssets>
-        </PackageReference>
-        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.0" />
-        <PackageReference Include="System.DirectoryServices.AccountManagement" Version="10.0.4" />
         <PackageReference Include="ValueOf" Version="2.0.31" />
-        <PackageReference Include="ValueOf.Extensions.EFCore" Version="1.0.5" />
+        <ProjectReference Include="../DotnetApiWindowsSsoTemplate.Domain/DotnetApiWindowsSsoTemplate.Domain.csproj" />
+        <ProjectReference Include="../DotnetApiWindowsSsoTemplate.Application/DotnetApiWindowsSsoTemplate.Application.csproj" />
+        <ProjectReference Include="../DotnetApiWindowsSsoTemplate.Infrastructure/DotnetApiWindowsSsoTemplate.Infrastructure.csproj" />
     </ItemGroup>
 
 </Project>

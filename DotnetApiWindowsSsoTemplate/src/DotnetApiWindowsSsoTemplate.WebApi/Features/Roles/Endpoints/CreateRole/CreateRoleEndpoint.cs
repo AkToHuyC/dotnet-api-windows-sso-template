@@ -1,27 +1,17 @@
+using DotnetApiWindowsSsoTemplate.Application.Roles.CreateRole;
 using DotnetApiWindowsSsoTemplate.WebApi.Features.Auth.PolicyRequirements;
-using DotnetApiWindowsSsoTemplate.WebApi.Features.Roles.Repositories.Contracts;
 using ErrorOr;
 using FastEndpoints;
 
 namespace DotnetApiWindowsSsoTemplate.WebApi.Features.Roles.Endpoints.CreateRole;
 
-public class CreateRoleEndpoint(
-    IRoleRepository roleRepository)
-    : Endpoint<CreateRoleRequest, ErrorOr<CreateRoleResponse>>
+public sealed class CreateRoleEndpoint(CreateRoleHandler handler) : Endpoint<CreateRoleRequest, ErrorOr<CreateRoleResponse>>
 {
-    public override void Configure()
-    {
-        Post("roles");
-        Policies(PolicyNames.OnlyAdmins);
-    }
+    public override void Configure() { Post("roles"); Policies(PolicyNames.OnlyAdmins); }
 
-    public override Task<ErrorOr<CreateRoleResponse>> ExecuteAsync(CreateRoleRequest req, CancellationToken ct)
+    public override async Task<ErrorOr<CreateRoleResponse>> ExecuteAsync(CreateRoleRequest req, CancellationToken ct)
     {
-        var errorOrRoleId = roleRepository.Create(req.Name, false);
-        if (errorOrRoleId.IsError)
-            return Task.FromResult<ErrorOr<CreateRoleResponse>>(errorOrRoleId.Errors);
-
-        var response = new CreateRoleResponse(errorOrRoleId.Value);
-        return Task.FromResult<ErrorOr<CreateRoleResponse>>(response);
+        var result = await handler.HandleAsync(new CreateRoleCommand(req.Name, req.IsAdmin, req.CanModifyData), ct);
+        return result.IsError ? result.Errors : new CreateRoleResponse(result.Value);
     }
 }

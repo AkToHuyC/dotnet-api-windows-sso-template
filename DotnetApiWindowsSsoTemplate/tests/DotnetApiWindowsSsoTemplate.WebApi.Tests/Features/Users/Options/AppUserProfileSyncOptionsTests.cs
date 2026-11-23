@@ -1,4 +1,4 @@
-using DotnetApiWindowsSsoTemplate.WebApi.Features.Users.Options;
+using DotnetApiWindowsSsoTemplate.Infrastructure.Users.Options;
 
 namespace DotnetApiWindowsSsoTemplate.WebApi.Tests.Features.Users.Options;
 

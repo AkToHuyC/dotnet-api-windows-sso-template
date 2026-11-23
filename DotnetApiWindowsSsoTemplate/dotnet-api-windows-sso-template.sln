@@ -7,6 +7,12 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DotnetApiWindowsSsoTemplate
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DotnetApiWindowsSsoTemplate.WebApi", "src\DotnetApiWindowsSsoTemplate.WebApi\DotnetApiWindowsSsoTemplate.WebApi.csproj", "{D2D3CCF6-6102-46FB-A616-64DEB10F1951}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DotnetApiWindowsSsoTemplate.Domain", "src\DotnetApiWindowsSsoTemplate.Domain\DotnetApiWindowsSsoTemplate.Domain.csproj", "{37C9A8DA-2872-51E2-9AE5-4FB3B7040150}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DotnetApiWindowsSsoTemplate.Application", "src\DotnetApiWindowsSsoTemplate.Application\DotnetApiWindowsSsoTemplate.Application.csproj", "{1549B555-E00C-515F-9C9A-F92234398777}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DotnetApiWindowsSsoTemplate.Infrastructure", "src\DotnetApiWindowsSsoTemplate.Infrastructure\DotnetApiWindowsSsoTemplate.Infrastructure.csproj", "{DCD60BD2-7BE0-5B59-8827-D8FF7702D3B5}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +27,18 @@ Global
 		{D2D3CCF6-6102-46FB-A616-64DEB10F1951}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D2D3CCF6-6102-46FB-A616-64DEB10F1951}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D2D3CCF6-6102-46FB-A616-64DEB10F1951}.Release|Any CPU.Build.0 = Release|Any CPU
+		{37C9A8DA-2872-51E2-9AE5-4FB3B7040150}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{37C9A8DA-2872-51E2-9AE5-4FB3B7040150}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{37C9A8DA-2872-51E2-9AE5-4FB3B7040150}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{37C9A8DA-2872-51E2-9AE5-4FB3B7040150}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1549B555-E00C-515F-9C9A-F92234398777}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1549B555-E00C-515F-9C9A-F92234398777}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1549B555-E00C-515F-9C9A-F92234398777}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1549B555-E00C-515F-9C9A-F92234398777}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DCD60BD2-7BE0-5B59-8827-D8FF7702D3B5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DCD60BD2-7BE0-5B59-8827-D8FF7702D3B5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DCD60BD2-7BE0-5B59-8827-D8FF7702D3B5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DCD60BD2-7BE0-5B59-8827-D8FF7702D3B5}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

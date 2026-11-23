@@ -1,4 +1,4 @@
-using DotnetApiWindowsSsoTemplate.WebApi.Features.Users.Models;
+using DotnetApiWindowsSsoTemplate.Domain.Users;
 
 namespace DotnetApiWindowsSsoTemplate.WebApi.Tests.Features.Users.Models;
 

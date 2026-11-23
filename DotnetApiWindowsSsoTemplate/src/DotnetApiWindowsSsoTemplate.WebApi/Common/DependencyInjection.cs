@@ -2,7 +2,7 @@ using System.Text.Json;
 using System.Threading.RateLimiting;
 using DotnetApiWindowsSsoTemplate.WebApi.Common.Converters;
 using DotnetApiWindowsSsoTemplate.WebApi.Common.Extensions;
-using DotnetApiWindowsSsoTemplate.WebApi.Common.HealthChecks;
+using DotnetApiWindowsSsoTemplate.Infrastructure.Persistence.HealthChecks;
 using DotnetApiWindowsSsoTemplate.WebApi.Common.Options;
 using DotnetApiWindowsSsoTemplate.WebApi.Common.PostProcessors;
 using ErrorOr;

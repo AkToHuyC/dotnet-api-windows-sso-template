@@ -1,16 +1,19 @@
+using DotnetApiWindowsSsoTemplate.WebApi.Features.Auth.Dev;
+using Microsoft.Extensions.Options;
 using System.Security.Claims;
 using System.Security.Principal;
 using DotnetApiWindowsSsoTemplate.WebApi.Features.Auth.Errors;
 using DotnetApiWindowsSsoTemplate.WebApi.Features.Auth.Models;
 using DotnetApiWindowsSsoTemplate.WebApi.Features.Auth.Services.Contracts;
-using DotnetApiWindowsSsoTemplate.WebApi.Features.Users.Repositories.Contracts;
+using DotnetApiWindowsSsoTemplate.Application.Auth.ResolveSession;
 using ErrorOr;
 
 namespace DotnetApiWindowsSsoTemplate.WebApi.Features.Auth.Middlewares;
 
 public class UserContextMiddleware(
-    IAppUserRepository appUserRepository,
-    IUserContextAccessor userContextAccessor)
+    ResolveSessionHandler resolveSession,
+    IUserContextAccessor userContextAccessor,
+    IOptions<FirstAdminBootstrapOptions> bootstrapOptions)
     : IMiddleware
 {
     public async Task InvokeAsync(HttpContext httpCtx, RequestDelegate next)
@@ -25,18 +28,12 @@ public class UserContextMiddleware(
 
         var sid = errorOrSid.Value;
 
-        var errorOrUser = await appUserRepository.GetBySidAsync(sid, httpCtx.RequestAborted);
-        if (errorOrUser.IsError)
-        {
-            var errorOrFirstAdmin = await appUserRepository.EnsureFirstAdminBySidAsync(sid, httpCtx.RequestAborted);
-            userContextAccessor.Current = errorOrFirstAdmin.IsError
-                ? new UserContext(sid, null)
-                : new UserContext(sid, errorOrFirstAdmin.Value);
-            await next(httpCtx);
-            return;
-        }
+        var bootstrap = bootstrapOptions.Value;
+        var mayBootstrap = bootstrap.Enabled &&
+            string.Equals(bootstrap.Sid, sid.Value, StringComparison.OrdinalIgnoreCase);
 
-        var user = errorOrUser.Value;
+        var user = await resolveSession.HandleAsync(
+            new ResolveSessionQuery(sid, mayBootstrap), httpCtx.RequestAborted);
         userContextAccessor.Current = new UserContext(sid, user);
 
         await next(httpCtx);

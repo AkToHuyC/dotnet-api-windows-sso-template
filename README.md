@@ -1,8 +1,21 @@
+> Updated template (Application handlers and Clean Architecture). See [architecture](DotnetApiWindowsSsoTemplate/ARCHITECTURE.md) and [verification notes](DotnetApiWindowsSsoTemplate/MIGRATION_NOTES.md).
+
 # dotnet-api-windows-sso-template
 
 Backend-шаблон для внутренних Windows-приложений на `FastEndpoints`, `PostgreSQL` и `Windows SSO`.
 
 Важно: шаблон не cross-platform. Он завязан на `IIS`, `Negotiate`, `SecurityIdentifier` и `LDAP/Active Directory`.
+
+## Архитектура
+
+- **Domain** — доменные модели `Role`, `AppUser`, `UserMap`.
+- **Application** — сценарии авторизации, регистрации, управления пользователями и ролями (`*Handler`), интерфейсы persistence/LDAP и SignalR publisher.
+- **Infrastructure** — реализации EF Core / PostgreSQL / LDAP, dev-directory decorator, миграции, seeding и проверка PostgreSQL.
+- **WebApi** — FastEndpoints, HTTP request/response, validation, Windows SSO, политики, SignalR hub и composition root.
+
+WebApi endpoints не обращаются непосредственно к репозиториям. Все операции изменения пользователей и ролей проходят через Application handlers. Обновление профиля пользователя из LDAP реализовано инфраструктурным сервисом синхронизации через Application port.
+
+Чтобы избежать оставшихся дубликатов классов после перемещения файлов, **распаковывайте архив в чистую директорию**, а не поверх старого проекта.
 
 ## Что внутри
 

@@ -1,4 +1,4 @@
-using DotnetApiWindowsSsoTemplate.WebApi.Features.Users.Models;
+using DotnetApiWindowsSsoTemplate.Domain.Users;
 using ErrorOr;
 
 namespace DotnetApiWindowsSsoTemplate.WebApi.Features.Auth.Services.Contracts;

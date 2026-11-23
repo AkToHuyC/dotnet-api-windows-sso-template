@@ -1,6 +1,6 @@
 using DotnetApiWindowsSsoTemplate.WebApi.Features.Auth.Errors;
 using DotnetApiWindowsSsoTemplate.WebApi.Features.Auth.Services.Contracts;
-using DotnetApiWindowsSsoTemplate.WebApi.Features.Users.Models;
+using DotnetApiWindowsSsoTemplate.Domain.Users;
 using ErrorOr;
 
 namespace DotnetApiWindowsSsoTemplate.WebApi.Features.Auth.Services;

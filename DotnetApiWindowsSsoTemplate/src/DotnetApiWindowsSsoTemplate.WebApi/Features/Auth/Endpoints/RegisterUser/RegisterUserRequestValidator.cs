@@ -1,5 +1,5 @@
 using DotnetApiWindowsSsoTemplate.WebApi.Common.Endpoints.Extensions;
-using DotnetApiWindowsSsoTemplate.WebApi.Features.Users.Models;
+using DotnetApiWindowsSsoTemplate.Domain.Users;
 using FastEndpoints;
 using FluentValidation;
 

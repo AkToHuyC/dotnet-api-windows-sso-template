@@ -1,3 +1,5 @@
+using DotnetApiWindowsSsoTemplate.Infrastructure.Users.Options;
+using DotnetApiWindowsSsoTemplate.Application.Abstractions;
 using DotnetApiWindowsSsoTemplate.WebApi.Features.Auth.Dev;
 using DotnetApiWindowsSsoTemplate.WebApi.Features.Auth.Middlewares;
 using DotnetApiWindowsSsoTemplate.WebApi.Features.Auth.PolicyRequirements;
@@ -14,6 +16,7 @@ public static class DependencyInjection
     public static IServiceCollection AddAuth(this IServiceCollection services, IConfiguration configuration, IWebHostEnvironment env)
     {
         services.Configure<DevAuthOptions>(configuration.GetSection("DevAuth"));
+        services.Configure<FirstAdminBootstrapOptions>(configuration.GetSection("FirstAdminBootstrap"));
         
         var devAuthEnabled = env.IsDevelopment() &&
                              configuration.GetValue<bool>("DevAuth:Enabled");
@@ -49,6 +52,10 @@ public static class DependencyInjection
                  .AddRequirements(new OnlyAdminRequirement())
                  .Build();
         
+             options.AddPolicy(PolicyNames.CanModifyData, new AuthorizationPolicyBuilder()
+                 .RequireAuthenticatedUser()
+                 .AddRequirements(new OnlyAppUserRequirement(), new CanModifyDataRequirement())
+                 .Build());
              options.AddPolicy(PolicyNames.OnlyRegisteredUsers, onlyRegisteredUsersPolicy);
              options.AddPolicy(PolicyNames.OnlyAdmins, onlyAdminsPolicy);
              
@@ -59,8 +66,10 @@ public static class DependencyInjection
         services.AddScoped<UserContextMiddleware>();
         services.AddScoped<IUserContextAccessor, UserContextAccessor>();
         services.AddScoped<ICurrentUserService, CurrentUserService>();
+        services.AddScoped<ICurrentUserProvider, CurrentUserProvider>();
         services.AddScoped<IAuthorizationHandler, OnlyAppUserRequirementHandler>();
         services.AddScoped<IAuthorizationHandler, OnlyAdminRequirementHandler>();
+        services.AddScoped<IAuthorizationHandler, CanModifyDataRequirementHandler>();
 
         return services;
     }

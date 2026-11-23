@@ -1,3 +1,4 @@
+using DotnetApiWindowsSsoTemplate.Infrastructure.Users.Options;
 using System.Security.Claims;
 using System.Security.Principal;
 using System.Text.Encodings.Web;

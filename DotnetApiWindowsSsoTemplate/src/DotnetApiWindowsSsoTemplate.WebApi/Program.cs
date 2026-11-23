@@ -1,11 +1,13 @@
+using DotnetApiWindowsSsoTemplate.Application;
+using DotnetApiWindowsSsoTemplate.WebApi.Features.Realtime;
 using DotnetApiWindowsSsoTemplate.WebApi.Common;
 using DotnetApiWindowsSsoTemplate.WebApi.Common.Options;
 using DotnetApiWindowsSsoTemplate.WebApi.Features;
 using DotnetApiWindowsSsoTemplate.WebApi.Features.Auth;
 using DotnetApiWindowsSsoTemplate.WebApi.Features.Auth.Dev;
 using DotnetApiWindowsSsoTemplate.WebApi.Features.Auth.Middlewares;
-using DotnetApiWindowsSsoTemplate.WebApi.Features.Users.Options;
-using DotnetApiWindowsSsoTemplate.WebApi.Persistence;
+using DotnetApiWindowsSsoTemplate.Infrastructure.Users.Options;
+using DotnetApiWindowsSsoTemplate.Infrastructure.Persistence;
 using DotnetApiWindowsSsoTemplate.WebApi.Persistence.Extensions;
 using FastEndpoints;
 
@@ -31,11 +33,13 @@ var configuration = builder.Configuration;
         .AddAuth(configuration, builder.Environment)
         .AddPersistence(configuration)
         .AddFeatures()
+        .AddApplication()
         .AddFastEndpoints()
         .AddAppCors(configuration)
         .AddAppHealthChecks()
         .AddAppOpenApi(configuration)
-        .AddAppRateLimiting(configuration);
+        .AddAppRateLimiting(configuration)
+        .AddRealtimeSync();
 }
 
 var app = builder.Build();
@@ -57,6 +61,7 @@ if (args.Contains(MigrateDatabaseCommand, StringComparer.OrdinalIgnoreCase))
 
     app.UseAppFastEndpoints();
     app.MapAppHealthChecks();
+    app.MapRealtimeSyncHub();
 }
 
 app.Run();

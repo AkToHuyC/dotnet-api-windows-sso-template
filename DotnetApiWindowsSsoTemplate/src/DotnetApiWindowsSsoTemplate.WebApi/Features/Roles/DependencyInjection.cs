@@ -1,5 +1,5 @@
-using DotnetApiWindowsSsoTemplate.WebApi.Features.Roles.Repositories;
-using DotnetApiWindowsSsoTemplate.WebApi.Features.Roles.Repositories.Contracts;
+using DotnetApiWindowsSsoTemplate.Infrastructure.Roles.Repositories;
+using DotnetApiWindowsSsoTemplate.Application.Roles.Repositories;
 
 namespace DotnetApiWindowsSsoTemplate.WebApi.Features.Roles;
 
